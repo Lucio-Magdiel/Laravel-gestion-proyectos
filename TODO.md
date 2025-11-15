@@ -1,0 +1,5 @@
+- [x] Add projects route in routes/web.php
+- [x] Create resources/js/pages/proyectos/index.tsx
+- [x] Add projects route definition in resources/js/routes/index.ts (auto-generated)
+- [x] Update navigation in resources/js/components/app-sidebar.tsx to include Proyectos item with Folder icon
+- [ ] Test the new navigation item in the sidebar and verify navigation to the "Proyectos" page

@@ -1,0 +1,277 @@
+/* ========================================================== */
+/* ESTILOS FUTURISTAS Y PROFESIONALES PARA LA VISTA DE PROYECTOS */
+/* (Optimizado para Modo Oscuro y Estética Sutil/Transparente) */
+/* ========================================================== */
+
+/* --- Definición de Animaciones --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(var(--primary-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* --- Tarjetas de Proyectos (Project Cards) --- */
+.project-card {
+  /* Fondo por defecto más limpio, borde más sutil */
+  @apply rounded-xl shadow-xl p-6 bg-card text-card-foreground border border-border;
+  /* Animaciones y transiciones */
+  @apply transition-all duration-300 ease-in-out;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.project-card:hover {
+    @apply shadow-2xl;
+    transform: translateY(-2px);
+}
+
+/* MODIFICACIÓN CLAVE PARA MODO OSCURO */
+.dark .project-card {
+  /* Fondo semi-transparente para un efecto flotante/cristal */
+  /* Usamos 'bg-card/30' para mayor transparencia y mejor contraste */
+  @apply bg-card/30 border-border/30 backdrop-blur-sm;
+  /* Efecto de borde sutil brillante al pasar el ratón para un toque futurista */
+  @apply hover:border-primary/70 hover:shadow-primary/30 hover:shadow-lg;
+  /* Mejoramos la legibilidad del texto */
+  @apply text-foreground/90;
+  /* Efecto de brillo sutil al hacer hover */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .project-card:hover {
+  animation: pulse 1.5s infinite;
+}
+
+/* Variaciones de Tarjeta: Mantenemos la base limpia para el efecto futurista */
+.project-card-light,
+.project-card-yellow,
+.project-card-green,
+.project-card-pink,
+.project-card-purple {
+  @apply border-border/50 dark:border-border/80;
+}
+
+
+/* --- Estilos para los Filtros --- */
+.filter-container {
+  /* Fondo más oscuro y elevado, borde más sutil */
+  @apply bg-card p-6 rounded-xl mb-8 shadow-inner border border-border/50;
+}
+
+/* MODIFICACIÓN CLAVE PARA MODO OSCURO (Filtros) */
+.dark .filter-container {
+    /* Fondo más transparente/sutil para el contenedor de filtros */
+    /* Usamos 'bg-card/40' para mayor transparencia y mejor legibilidad */
+    @apply bg-card/40 shadow-none border-border/30 backdrop-blur-sm;
+    /* Agregamos un poco de glow para mejorar la visibilidad */
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.05);
+}
+
+/* Asegurar que el input de búsqueda sea legible y moderno */
+.filter-input-search {
+    @apply border border-input rounded-md px-3 py-2;
+}
+
+/* Los selectores de filtro usan los estilos de entrada para ser consistentes */
+.filter-select {
+  @apply border border-input rounded-md px-3 py-2 text-foreground/90;
+  @apply focus:ring-accent focus:border-accent;
+}
+
+/* Mejora para selectores en modo oscuro */
+.dark .filter-select {
+  @apply bg-card/60 border-border/50 text-foreground/90;
+  @apply focus:bg-card/80 focus:text-foreground;
+}
+
+.filter-button {
+  /* Botón de filtro (Limpiar Filtros) más limpio y que destaque menos */
+  @apply bg-secondary text-secondary-foreground px-6 py-2.5 rounded-lg;
+}
+
+/* Mejora para botón de filtro en modo oscuro */
+.dark .filter-button {
+  @apply bg-primary/20 text-primary-foreground hover:bg-primary/30 border-primary/30;
+  /* Efecto de brillo sutil */
+  box-shadow: 0 0 5px rgba(var(--primary-rgb), 0.2);
+}
+
+
+/* --- Estilos para Etiquetas (Estados y Prioridades) --- */
+/* Base de la etiqueta para mejor contraste */
+.project-status, .priority {
+  @apply text-xs font-semibold inline-flex items-center px-3 py-1 rounded-full whitespace-nowrap uppercase;
+  transition: all 0.2s ease;
+  animation: slideIn 0.4s ease-out;
+}
+
+.project-status:hover, .priority:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* MODIFICACIÓN CLAVE PARA MODO OSCURO (Etiquetas) */
+/* Reducimos el fondo a opacidad muy baja y usamos un ring para el "brillo" futurista */
+
+/* ** ESTADOS - versión mejorada con mayor contraste ** */
+.status-approved {
+  @apply bg-green-100/80 text-green-800 border border-green-300/80;
+}
+
+.status-pending {
+  @apply bg-amber-100/80 text-amber-800 border border-amber-300/80;
+}
+
+.status-rejected {
+  @apply bg-red-100/80 text-red-800 border border-red-300/80;
+}
+
+.status-review {
+  @apply bg-blue-100/80 text-blue-800 border border-blue-300/80;
+}
+
+/* Versión dark mode con mayor legibilidad */
+.dark .status-approved {
+  @apply bg-green-950/70 text-green-300 border border-green-500/50;
+}
+
+.dark .status-pending {
+  @apply bg-amber-950/70 text-amber-300 border border-amber-500/50;
+}
+
+.dark .status-rejected {
+  @apply bg-red-950/70 text-red-300 border border-red-500/50;
+}
+
+.dark .status-review {
+  @apply bg-blue-950/70 text-blue-300 border border-blue-500/50;
+}
+
+/* ** PRIORIDADES - con mejor contraste ** */
+.priority-low {
+  @apply bg-green-100/80 text-green-800 border border-green-300/80;
+}
+
+.priority-medium {
+  @apply bg-blue-100/80 text-blue-800 border border-blue-300/80;
+}
+
+.priority-high {
+  @apply bg-orange-100/80 text-orange-800 border border-orange-300/80;
+}
+
+.priority-urgent {
+  /* Mantenemos un color más fuerte para la urgencia */
+  @apply bg-red-100/80 text-red-800 font-bold border-2 border-red-400;
+}
+
+/* Versiones para dark mode con mayor legibilidad */
+.dark .priority-low {
+  @apply bg-green-950/70 text-green-300 border border-green-500/50;
+}
+
+.dark .priority-medium {
+  @apply bg-blue-950/70 text-blue-300 border border-blue-500/50;
+}
+
+.dark .priority-high {
+  @apply bg-orange-950/70 text-orange-300 border border-orange-500/50;
+}
+
+.dark .priority-urgent {
+  /* Color más vibrante para urgencia en modo oscuro */
+  @apply bg-red-900/80 text-red-100 font-bold border-2 border-red-400/80;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+
+
+/* --- Botones de Acción en Tarjeta (Ajuste para Dark Mode) --- */
+.action-button {
+  @apply w-full rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200;
+  animation: fadeIn 0.6s ease-out;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.action-button::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.6s ease;
+}
+
+.action-button:hover::after {
+  left: 100%;
+}
+
+.action-button-view {
+  @apply bg-accent/10 text-accent-foreground hover:bg-accent/20 dark:bg-accent/20 dark:hover:bg-accent/40; /* Más sutil en dark */
+}
+
+.action-button-edit {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+}
+
+/* Versión mejorada para modo oscuro */
+.dark .action-button-edit {
+  @apply bg-blue-800/40 text-blue-100 hover:bg-blue-800/60 border border-blue-700/50;
+}
+
+.action-button-delete {
+  /* Botón Eliminar: Mantenemos el color fuerte para un impacto visual */
+  @apply bg-red-600 text-white hover:bg-red-700 rounded-lg;
+}
+
+/* Versión mejorada para modo oscuro */
+.dark .action-button-delete {
+  @apply bg-red-800/70 text-white hover:bg-red-800/90 border border-red-700/50;
+  /* Efecto de brillo para mejor visualización */
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+  position: relative;
+}
+
+/* Efectos especiales para botón eliminar en dark mode */
+.dark .action-button-delete:hover {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes warning-flash {
+  0%, 100% { box-shadow: 0 0 5px rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+}
+
+.dark .action-button-delete:focus {
+  animation: warning-flash 2s infinite;
+  outline: none;
+}
+
+/* --- Mejoras para el Modo Oscuro General (Mantenemos por si acaso) --- */
+.dark-mode-text {
+  @apply text-foreground dark:text-foreground;
+}
+
+.dark-mode-bg {
+  @apply bg-card dark:bg-card;
+}
+
+.dark-mode-border {
+  @apply border-border dark:border-border;
+}

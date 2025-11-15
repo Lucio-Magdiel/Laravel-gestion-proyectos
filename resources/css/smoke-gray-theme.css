@@ -1,0 +1,49 @@
+/* Estilos específicos para el tema oscuro con gris humo */
+:root {
+  --smoke-gray: rgb(226, 232, 240); /* slate-200 */
+  --smoke-gray-rgb: 226, 232, 240;
+  --smoke-gray-dark: rgb(203, 213, 225); /* slate-300 */
+  --smoke-gray-dark-rgb: 203, 213, 225;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Reemplazar el blanco con gris humo en modo oscuro */
+.dark .text-white {
+  color: var(--smoke-gray) !important;
+}
+
+.dark .bg-white {
+  background-color: rgba(30, 41, 59, 0.8) !important; /* slate-800 con opacidad */
+}
+
+/* Ajustes para mantener legibilidad en modo oscuro */
+.dark [class*="text-"] {
+  color: var(--smoke-gray);
+}
+
+/* Mantener los colores de énfasis */
+.dark .text-primary,
+.dark .text-secondary,
+.dark .text-accent,
+.dark .text-blue-500,
+.dark .text-green-500,
+.dark .text-red-500 {
+  /* Estos colores conservan su valor original */
+}
+
+/* Elemento blanco específico */
+.dark .white-element {
+  color: var(--smoke-gray);
+  background-color: rgba(30, 41, 59, 0.8);
+  border-color: rgba(var(--smoke-gray-rgb), 0.2);
+}
+
+/* Estilo para texto que debe tener alta visibilidad */
+.dark .high-visibility-text {
+  color: var(--smoke-gray-dark);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+}

@@ -1,0 +1,111 @@
+/* ========================================================== */
+/* ESTILOS PARA MEJORAR LA VISIBILIDAD DE FECHAS Y METADATOS */
+/* ========================================================== */
+
+/* --- Estilos para Fechas y Metadatos --- */
+.project-metadata {
+  color: var(--foreground);
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+.project-date {
+  color: var(--foreground);
+  opacity: 0.95;
+  font-weight: 600;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.project-date-label {
+  display: inline-block;
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+.project-budget {
+  color: var(--foreground);
+  opacity: 0.9;
+  font-weight: 600;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* --- Mejoras para Modo Oscuro --- */
+.dark .project-metadata {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+.dark .project-date {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+  background: rgba(var(--primary-rgb), 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 2px 0;
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dark .project-date-label {
+  color: rgba(var(--primary-rgb), 1);
+  text-shadow: 0 0 3px rgba(var(--primary-rgb), 0.3);
+  font-weight: 700;
+  font-size: 0.95em;
+}
+
+.dark .project-budget {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(var(--secondary-rgb), 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 2px 0;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--secondary-rgb), 0.3);
+  font-weight: 600;
+}
+
+/* --- Estilos específicos para el año --- */
+.project-year {
+  color: var(--foreground);
+  opacity: 0.95;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.dark .project-year {
+  color: rgba(255, 255, 255, 1);
+  background: rgba(var(--accent-rgb), 0.25);
+  padding: 3px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 2px 0;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.15);
+}
+
+/* --- Animaciones para Fechas --- */
+.project-date, .project-budget, .project-year {
+  transition: all 0.2s ease;
+}
+
+.project-date:hover, .project-budget:hover, .project-year:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dark .project-date:hover, .dark .project-budget:hover {
+  background: rgba(var(--primary-rgb), 0.3);
+  box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.3);
+}
+
+.dark .project-year:hover {
+  background: rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.3);
+}
